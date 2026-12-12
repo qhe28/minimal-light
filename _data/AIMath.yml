@@ -1,5 +1,8 @@
 main:
 
+  - title: 'Translation symmetry breaking in a gas of parallel hard rhombic dodecahedra'
+    pdf: assets/files/hard_rhombic_dodecahedra.pdf
+
   - title: 'Columnar order in a system of $2\times2\times2$ hard cubes on $\mathbb{Z}^3$'
     hexagon: https://hexagonmath.org/2611.00973v1
 
