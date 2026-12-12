@@ -1,7 +1,10 @@
 main:
 
   - title: 'Translation symmetry breaking in a gas of parallel hard rhombic dodecahedra'
-    pdf: assets/files/hard_rhombic_dodecahedra.pdf
+    hexagon: https://hexagonmath.org/2612.01459v1
+
+  - title: 'High-density columnar order for hard squares of arbitrary side length on the square lattice'
+    hexagon: https://hexagonmath.org/2612.01447v1
 
   - title: 'Columnar order in a system of $2\times2\times2$ hard cubes on $\mathbb{Z}^3$'
     hexagon: https://hexagonmath.org/2611.00973v1
