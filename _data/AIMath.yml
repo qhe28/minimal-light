@@ -1,5 +1,8 @@
 main:
 
+  - title: 'Nematic order for three-dimensional continuum hard rods'
+    hexagon: https://hexagonmath.org/2612.01562v1
+
   - title: 'Translation symmetry breaking in a gas of parallel hard rhombic dodecahedra'
     hexagon: https://hexagonmath.org/2612.01459v1
 
