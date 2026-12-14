@@ -27,6 +27,8 @@
         {% assign url = link.hexagon %}
       {% elsif link.pdf and link.pdf != "" %}
         {% assign url = link.pdf %}
+      {% elsif link.url and link.url != "" %}
+        {% assign url = link.url %}
       {% else %}
         {% assign url = nil %}
       {% endif %}
