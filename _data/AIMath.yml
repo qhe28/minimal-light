@@ -1,5 +1,11 @@
 main:
 
+  - title: 'Translation symmetry breaking in a gas of hard spheres in dimension $8$'
+    url: https://hexagonmath.org/2612.01897v1
+
+  - title: 'Translation symmetry breaking in a gas of hard spheres in dimension $24$'
+    url: https://hexagonmath.org/2612.01891v1
+
   - title: 'Orientational order in the pure hard-disk gas'
     url: https://hexagonmath.org/2612.01830v1
 
