@@ -1,7 +1,8 @@
 main:
 
   - title: Liquid-vapor transition in a model of a continuum particle system with finite-range modified Kac pair potential
-    authors: <strong>Qidong He</strong>, Ian Jauslin, Joel Lebowitz, Ron Peled
+    authors: with Ian Jauslin, Joel Lebowitz, and Ron Peled
+    # authors: <strong>Qidong He</strong>, Ian Jauslin, Joel Lebowitz, Ron Peled
     journal_short: CMP
     journal: "Communications in Mathematical Physics, 2026"
     arXiv: https://arxiv.org/abs/2510.24825
@@ -10,7 +11,7 @@ main:
     abstract: 'We prove that a class of continuous particle systems with mesoscopically tailored, finite-range pair potentials exhibits liquid-vapor transitions by verifying a criterion of Dobrushin–Shlosman (1981).'
 
   - title: Upper bounds for the connective constant of weighted self-avoiding walks
-    authors: <strong>Qidong He</strong>
+    # authors: <strong>Qidong He</strong>
     journal_short: J. Phys. A
     journal: "Journal of Physics A: Mathematical and Theoretical, 2025"
     arXiv: https://arxiv.org/abs/2508.01993
@@ -19,7 +20,7 @@ main:
     abstract: 'Extending an earlier work by Alm (1993), I develop a method for deriving upper bounds on the connective constant of weighted self-avoiding walks, with implications for the convergence of the corresponding anisotropic generating functions. A Python implementation of the method is publicly available.'
 
   - title: Analyticity for locally stable hard-core gases via recursion
-    authors: <strong>Qidong He</strong>
+    # authors: <strong>Qidong He</strong>
     journal_short: JSP
     journal: Journal of Statistical Physics, 2025
     arXiv: https://arxiv.org/abs/2405.04451
@@ -28,7 +29,8 @@ main:
     abstract: 'Extending the recursion method developed by Michelen–Perkins (2025), I expand the known range of activities for which a continuum system of hard spheres with an additional attractive pair interaction is in the gas phase. In the high-temperature regime, the improvement surpasses the classical Penrose–Ruelle bound by at least a factor of $e^2$.'
 
   - title: High-fugacity expansion and crystallization in non-sliding hard-core lattice particle models without a tiling constraint
-    authors: <strong>Qidong He</strong>, Ian Jauslin
+    authors: with Ian Jauslin
+    # authors: <strong>Qidong He</strong>, Ian Jauslin
     journal_short: JSP
     journal: Journal of Statistical Physics, 2024
     arXiv: https://arxiv.org/abs/2402.02615
@@ -37,7 +39,8 @@ main:
     abstract: 'We prove that a large class of hard-core lattice particle models crystallize at high densities, using a novel characterization of local order based on discrete Voronoi diagrams.'
 
   - title: Counting conjugacy classes of elements of finite order in exceptional Lie groups
-    authors: Tamar Friedmann, <strong>Qidong He</strong>
+    authors: with Tamar Friedmann
+    # authors: Tamar Friedmann, <strong>Qidong He</strong>
     journal_short: CT
     journal: Combinatorial Theory, 2024
     arXiv: https://arxiv.org/abs/2210.15737
@@ -46,7 +49,8 @@ main:
     undergrad: true
 
   - title: Links, bridge number, and width trees
-    authors: <strong>Qidong He</strong>, Scott Taylor
+    authors: with Scott Taylor
+    # authors: <strong>Qidong He</strong>, Scott Taylor
     journal_short: JMSJ
     journal: Journal of the Mathematical Society of Japan, 2023
     arXiv: https://arxiv.org/abs/2005.12388
