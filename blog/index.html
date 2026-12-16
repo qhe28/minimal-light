@@ -1,0 +1,46 @@
+---
+layout: blog
+title: Blog
+---
+<header class="intro">
+  <div>
+    <h1>Blog</h1>
+    <p>{{ site.blog_description }}</p>
+  </div>
+  <svg viewBox="0 0 180 120" aria-hidden="true" fill="currentColor">
+    <defs>
+      <g id="cell">
+        <path d="M0 0H28L14 24.25Z" fill="none" stroke="currentColor" opacity=".36"/>
+        <circle r="3.6"/>
+      </g>
+      <g id="row">
+        <use href="#cell"/><use href="#cell" x="28"/><use href="#cell" x="56"/>
+        <use href="#cell" x="84"/><circle cx="112" r="3.6"/>
+      </g>
+    </defs>
+    <g transform="translate(12 23) rotate(-9 78 38)">
+      <use href="#row"/>
+      <use href="#row" x="14" y="24.25"/>
+      <use href="#row" x="28" y="48.5"/>
+      <path d="M42 72.75h84" stroke="currentColor" opacity=".36"/>
+      <circle cx="42" cy="72.75" r="3.6"/><circle cx="70" cy="72.75" r="3.6"/>
+      <circle cx="98" cy="72.75" r="3.6"/><circle cx="126" cy="72.75" r="3.6"/>
+    </g>
+  </svg>
+</header>
+{% for post in site.posts %}
+  {% assign year = post.date | date: "%Y" %}
+  {% if year != last_year %}
+    <h2>{{ year }}</h2>
+    {% assign last_year = year %}
+  {% endif %}
+  <article class="entry">
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d" }}</time>
+    <div>
+      <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+      {% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}
+    </div>
+  </article>
+{% else %}
+  <p>The first post is in preparation. <a href="{{ '/feed.xml' | relative_url }}">Subscribe via RSS</a> to follow the series.</p>
+{% endfor %}

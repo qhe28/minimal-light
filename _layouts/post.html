@@ -1,0 +1,18 @@
+---
+layout: blog
+---
+<article>
+  <header>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="byline">{{ site.title }} · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+    {% if page.last_modified_at %} · Updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%B %-d, %Y" }}</time>{% endif %}
+    </p>
+  </header>
+  <div class="prose">{{ content }}</div>
+</article>
+<nav class="pagination" aria-label="Posts">
+  {% if page.previous %}<a rel="prev" href="{{ page.previous.url | relative_url }}">← {{ page.previous.title | escape }}</a>{% endif %}
+  <a href="{{ '/blog/' | relative_url }}">All posts</a>
+  {% if page.next %}<a rel="next" href="{{ page.next.url | relative_url }}">{{ page.next.title | escape }} →</a>{% endif %}
+</nav>
+{% if page.comments %}{% include comments.html %}{% endif %}

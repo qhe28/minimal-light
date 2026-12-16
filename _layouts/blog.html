@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  {% if page.sitemap == false %}<meta name="robots" content="noindex">{% endif %}
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} · {{ site.title | escape }}</title>
+  <meta name="description" content="{{ page.description | default: site.blog_description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }} – Blog" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="icon" href="{{ site.favicon | remove_first: '.' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/font.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}">
+  {% if page.layout == 'post' or page.url == '/blog/' %}
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        tags: 'ams',
+        macros: {R: '{\\mathbb{R}}', Z: '{\\mathbb{Z}}', N: '{\\mathbb{N}}'}
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  {% endif %}
+</head>
+<body>
+  <nav class="masthead" aria-label="Site">
+    <a class="name" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+    <a href="{{ '/blog/' | relative_url }}">Blog</a>
+    <a href="{{ '/feed.xml' | relative_url }}" title="Subscribe via RSS">RSS</a>
+  </nav>
+  <main>{{ content }}</main>
+</body>
+</html>

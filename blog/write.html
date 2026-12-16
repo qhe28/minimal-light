@@ -1,0 +1,69 @@
+---
+layout: blog
+title: Write a post
+permalink: /blog/write/
+sitemap: false
+---
+<style>
+  label, input, textarea { display: block; width: 100%; box-sizing: border-box; }
+  input, textarea, button { font: inherit; padding: .5rem .75rem; border: 1px solid var(--muted); border-radius: .25rem; }
+  input, textarea { margin: .4rem 0 1rem; background: var(--paper); color: var(--ink); }
+  textarea { font: 1rem/1.6 monospace; resize: vertical; }
+  button { background: var(--navy); color: var(--paper); cursor: pointer; }
+  summary { cursor: pointer; color: var(--link); }
+  details { margin-bottom: 1.2rem; }
+  pre { font-size: 1.05rem; background: var(--wash); padding: 1rem; }
+</style>
+<header>
+  <h1>Write a post</h1>
+  <p>Only the site owner can publish. Text stays in this tab until you download it. Save a copy before leaving.</p>
+</header>
+<form id="writer">
+  <label>Title<input id="headline" required></label>
+  <details>
+    <summary>How to write equations, headings and footnotes</summary>
+    <pre><code>## The pair potential
+
+Consider $N$ points in $\R^d$.
+
+$$
+E_N = \sum_{i &lt; j} V(|x_i - x_j|).
+\tag{1}\label{energy}
+$$
+
+See equation $\eqref{energy}$.[^note]
+
+[^note]: More details here.</code></pre>
+    <p>Keep a blank line above and below displayed equations. For complex inline formulas, use double dollar signs within a sentence.</p>
+  </details>
+  <label>Post text (Markdown and TeX)<textarea id="body-text" required rows="14"></textarea></label>
+  <button>Download dated post</button>
+  <p id="status" role="status"></p>
+</form>
+<h2>Publish on GitHub</h2>
+<p><a href="https://github.com/{{ site.blog_repo }}/upload/main/_posts" target="_blank" rel="noopener">Open the upload page</a>, drag in the downloaded file, then select <strong>Commit changes</strong>. The post will appear on the blog after GitHub rebuilds the site.</p>
+<p>To revise an existing post, <a href="https://github.com/{{ site.blog_repo }}/tree/main/_posts">open its file</a> and select the pencil icon. Keep its filename and date unchanged.</p>
+<script>
+  document.getElementById('writer').addEventListener('submit', event => {
+    event.preventDefault();
+    const title = document.getElementById('headline').value.trim();
+    const body = document.getElementById('body-text').value.trim();
+    const status = document.getElementById('status');
+    if (!title || !body) {
+      status.textContent = 'Please enter a title and post text.';
+      return;
+    }
+    const now = new Date();
+    const date = [now.getFullYear(), String(now.getMonth()+1).padStart(2,'0'), String(now.getDate()).padStart(2,'0')].join('-');
+    const slug = title.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-').slice(0, 90).replace(/^-|-$/g,'') || 'post-' + now.getTime();
+    const filename = date + '-' + (slug === 'write' ? 'write-post' : slug) + '.md';
+    const source = ['---', 'title: ' + JSON.stringify(title), 'date: ' + now.toISOString(), '---', '', '{' + '% raw %}', body, '{' + '% endraw %}', ''].join('\n');
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([source], {type: 'text/markdown;charset=utf-8'}));
+    link.download = filename;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+    status.textContent = 'Upload ' + filename + ' when you are ready to publish.';
+  });
+</script>

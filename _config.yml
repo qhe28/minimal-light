@@ -55,3 +55,19 @@ exclude:
   - LICENSE
   - minimal-light.gemspec
   - html_source_file/
+
+# Blog
+url: "https://qidong-he.github.io"
+blog_description: "Notes on continuum crystallization and mathematical physics."
+blog_repo: "qidong-he/qidong-he.github.io"
+giscus_category_id: "DIC_kwDORduT1c4DNpQe"
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      permalink: /blog/:title/
+      comments: true
+      excerpt_separator: "<!--more-->"
+timezone: America/New_York

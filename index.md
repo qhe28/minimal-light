@@ -12,6 +12,17 @@ Previously, I graduated summa cum laude from Colby College with a B.A. in Mathem
 
 Packing problems, statistical physics, and probability theory, with an emphasis on phase transitions in lattice models of solids and liquid crystals
 
+## Blog
+
+[{{ site.blog_description }}]({{ '/blog/' | relative_url }})
+{% if site.posts.size > 0 %}
+<ul>
+{% for post in site.posts limit:3 %}
+  <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a> · {{ post.date | date: "%b %-d, %Y" }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+
 {% include_relative _includes/gallery.md %}
 
 {% include_relative _includes/preprints.md %}
