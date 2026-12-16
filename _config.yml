@@ -58,7 +58,7 @@ exclude:
 
 # Blog
 url: "https://qidong-he.github.io"
-blog_description: "Notes on continuum crystallization and mathematical physics."
+blog_description: 
 blog_repo: "qidong-he/qidong-he.github.io"
 giscus_category_id: "DIC_kwDORduT1c4DNpQe"
 defaults:
